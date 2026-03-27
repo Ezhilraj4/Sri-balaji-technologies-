@@ -19,6 +19,7 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -41,7 +42,7 @@
             align-items: center;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 15px 20px;
         }
 
         .logo h1 {
@@ -52,7 +53,7 @@
 
         .logo span {
             color: var(--industrial-gray);
-            font-size: 14px;
+            font-size: 13px;
             display: block;
             font-weight: normal;
         }
@@ -92,7 +93,7 @@
         /* Hero Banner */
         .hero {
             background: linear-gradient(rgba(13, 71, 161, 0.8), rgba(55, 71, 79, 0.8)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
-            height: 500px;
+            height: 450px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -103,7 +104,7 @@
         }
 
         .hero h2 {
-            font-size: 42px;
+            font-size: 38px;
             margin-bottom: 15px;
             text-transform: uppercase;
         }
@@ -111,7 +112,7 @@
         .hero p {
             font-size: 18px;
             margin-bottom: 30px;
-            max-width: 600px;
+            max-width: 650px;
             line-height: 1.6;
         }
 
@@ -141,7 +142,7 @@
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
@@ -171,12 +172,11 @@
             margin-bottom: 15px;
         }
 
-        /* Footer */
+        /* Footer & Contact Form */
         footer {
             background-color: var(--industrial-gray);
             color: var(--white);
-            padding: 40px 20px;
-            text-align: center;
+            padding: 50px 20px;
         }
 
         .footer-content {
@@ -185,13 +185,16 @@
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 20px;
-            text-align: left;
-            margin-bottom: 20px;
+            gap: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 280px;
         }
 
         .footer-col h4 {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             font-size: 18px;
             border-bottom: 2px solid var(--secondary-blue);
             display: inline-block;
@@ -202,12 +205,60 @@
             font-size: 14px;
             line-height: 1.6;
             margin-bottom: 10px;
-            max-width: 300px;
+        }
+
+        /* Contact Form inside Footer */
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            border: none;
+            outline: none;
+            resize: vertical;
+            height: 100px;
+            font-family: sans-serif;
+            font-size: 14px;
+        }
+
+        .form-btn {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .form-btn:hover {
+            background-color: #1565c0;
+        }
+
+        .form-status {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 14px;
         }
 
         .footer-bottom {
             border-top: 1px solid #555;
             padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
             font-size: 13px;
             color: #ccc;
         }
@@ -217,8 +268,8 @@
                 flex-direction: column;
                 gap: 15px;
             }
-            .footer-content {
-                flex-direction: column;
+            nav ul {
+                gap: 15px;
             }
         }
     </style>
@@ -235,7 +286,6 @@
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#products">Products</a></li>
-                    <li><a href="#about">About Us</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -244,9 +294,9 @@
     </header>
 
     <section id="home" class="hero">
-        <h2>Precision Engineering Valves</h2>
-        <p>Manufacturer, wholesaler, and trader of high-quality Brass Valves, Ball Valves, Non-Return Check Valves, and industrial fittings based in Coimbatore.</p>
-        <a href="#products" class="btn-quote" style="background-color: transparent; border: 2px solid white;">View Our Catalog</a>
+        <h2>Precision Engineering & Brass Valves</h2>
+        <p>Reliable manufacturer, wholesaler, and trader of high-quality Brass Valves, PVC Ball Valves, and Industrial Pipe Fittings based in Coimbatore.</p>
+        <a href="#products" class="btn-quote" style="background-color: transparent; border: 2px solid white;">View Catalog</a>
     </section>
 
     <section id="products" class="products-section">
@@ -255,19 +305,19 @@
         <div class="product-grid">
             <div class="product-card">
                 <h3>Ball Valves</h3>
-                <p>Industrial grade PVC and Brass Hand Lever Ball valves (sizes 1/4" to larger dimensions) for high-pressure industrial flow.</p>
+                <p>Industrial grade PVC and Brass Hand Lever Ball valves (sizes 1/4" and upwards) for high-pressure industrial flow.</p>
                 <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
             </div>
 
             <div class="product-card">
                 <h3>Non-Return Valves (NRV)</h3>
-                <p>Ensuring system integrity by preventing unwanted reverse flow in pipelines. Available in multiple threading sizes.</p>
+                <p>Ensuring industrial system integrity by preventing unwanted reverse fluid flow in hydraulic pipelines.</p>
                 <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
             </div>
 
             <div class="product-card">
                 <h3>Brass Fittings & Cocks</h3>
-                <p>Corrosion-resistant Brass Ferrule Cocks, Angle Cocks, and CP Extension Nipples for durable plumbing and tech utilities.</p>
+                <p>Corrosion-resistant Brass Ferrule Cocks, Angle Cocks, and CP Extension Nipples for heavy-duty plumbing.</p>
                 <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
             </div>
         </div>
@@ -278,11 +328,19 @@
             <div class="footer-col">
                 <h4>Sri Balaji Technologies</h4>
                 <p>Trusted industrial manufacturers of industrial valves and brass connectors since 2011.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Reach Out</h4>
                 <p>📍 160/2, Amman Nagar West Road, Near Amman Kovil Bus Stop, Saravanampatti, Coimbatore, TN - 641035</p>
                 <p>📞 Phone: +91 99446 82730</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Send Us a Message</h4>
+                <form id="leadForm">
+                    <input type="text" name="name" class="form-input" placeholder="Your Name" required>
+                    <input type="email" name="email" class="form-input" placeholder="Your Email Address" required>
+                    <textarea name="message" class="form-textarea" placeholder="Describe your product requirements or valve dimensions..." required></textarea>
+                    <button type="submit" id="submitBtn" class="form-btn">Submit Quotation Request</button>
+                </form>
+                <p id="formStatus" class="form-status"></p>
             </div>
         </div>
         <div class="footer-bottom">
@@ -290,5 +348,43 @@
         </div>
     </footer>
 
+    <script>
+        // PASTE YOUR GOOGLE DEPLOYMENT URL HERE BETWEEN THE QUOTATION MARKS
+        const scriptURL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'; 
+        
+        const form = document.getElementById('leadForm');
+        const statusText = document.getElementById('formStatus');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            if(scriptURL === "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE") {
+                alert("Please add your Google Apps Script Web App URL to the code before testing the form!");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Processing...";
+            statusText.innerText = "";
+            statusText.style.color = "#white";
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    statusText.innerText = "✅ Form submitted successfully! We'll reply soon.";
+                    statusText.style.color = "#4caf50";
+                    form.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Submit Quotation Request";
+                })
+                .catch(error => {
+                    statusText.innerText = "❌ Something went wrong. Check the console or URL.";
+                    statusText.style.color = "#f44336";
+                    console.error('Error!', error.message);
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Submit Quotation Request";
+                });
+        });
+    </script>
 </body>
 </html>
