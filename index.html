@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBT Valves | Sri Balaji Technologies Coimbatore</title>
+    <style>
+        :root {
+            --primary-blue: #0d47a1;
+            --secondary-blue: #1976d2;
+            --industrial-gray: #37474f;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo h1 {
+            color: var(--primary-blue);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--industrial-gray);
+            font-size: 14px;
+            display: block;
+            font-weight: normal;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--industrial-gray);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        .btn-quote {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-quote:hover {
+            background-color: var(--primary-blue);
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(13, 71, 161, 0.8), rgba(55, 71, 79, 0.8)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* Products Highlights */
+        .products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: var(--industrial-gray);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-blue);
+            margin: 10px auto 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-blue);
+        }
+
+        .product-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--industrial-gray);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid var(--secondary-blue);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            max-width: 300px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <h1>SBT VALVES</h1>
+                <span>SRI BALAJI TECHNOLOGIES</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn-quote">Get a Quote</a>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <h2>Precision Engineering Valves</h2>
+        <p>Manufacturer, wholesaler, and trader of high-quality Brass Valves, Ball Valves, Non-Return Check Valves, and industrial fittings based in Coimbatore.</p>
+        <a href="#products" class="btn-quote" style="background-color: transparent; border: 2px solid white;">View Our Catalog</a>
+    </section>
+
+    <section id="products" class="products-section">
+        <h2 class="section-title">Our Industrial Products</h2>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <h3>Ball Valves</h3>
+                <p>Industrial grade PVC and Brass Hand Lever Ball valves (sizes 1/4" to larger dimensions) for high-pressure industrial flow.</p>
+                <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
+            </div>
+
+            <div class="product-card">
+                <h3>Non-Return Valves (NRV)</h3>
+                <p>Ensuring system integrity by preventing unwanted reverse flow in pipelines. Available in multiple threading sizes.</p>
+                <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
+            </div>
+
+            <div class="product-card">
+                <h3>Brass Fittings & Cocks</h3>
+                <p>Corrosion-resistant Brass Ferrule Cocks, Angle Cocks, and CP Extension Nipples for durable plumbing and tech utilities.</p>
+                <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Sri Balaji Technologies</h4>
+                <p>Trusted industrial manufacturers of industrial valves and brass connectors since 2011.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Reach Out</h4>
+                <p>📍 160/2, Amman Nagar West Road, Near Amman Kovil Bus Stop, Saravanampatti, Coimbatore, TN - 641035</p>
+                <p>📞 Phone: +91 99446 82730</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Sri Balaji Technologies (SBT Valves). All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
