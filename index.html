@@ -1,390 +1,365 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SBT Valves | Sri Balaji Technologies Coimbatore</title>
-    <style>
-        :root {
-            --primary-blue: #0d47a1;
-            --secondary-blue: #1976d2;
-            --industrial-gray: #37474f;
-            --light-gray: #f5f5f5;
-            --white: #ffffff;
-            --text-color: #333333;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Balaji Technologies</title>
+  <meta name="description" content="Sri Balaji Technologies product website for brass forged valves and industrial components." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=zodiak@400,700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(.75rem,.7rem + .25vw,.875rem);
+      --text-sm: clamp(.875rem,.8rem + .35vw,1rem);
+      --text-base: clamp(1rem,.95rem + .25vw,1.125rem);
+      --text-lg: clamp(1.125rem,1rem + .75vw,1.5rem);
+      --text-xl: clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+      --text-2xl: clamp(2rem,1.2rem + 2.5vw,3.5rem);
+      --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-5:1.25rem;
+      --space-6:1.5rem; --space-8:2rem; --space-10:2.5rem; --space-12:3rem; --space-16:4rem; --space-20:5rem;
+      --color-bg:#f7f6f2; --color-surface:#f9f8f5; --color-surface-2:#fbfbf9; --color-surface-offset:#f0ede8;
+      --color-text:#28251d; --color-text-muted:#6f6d67; --color-text-inverse:#f9f8f4;
+      --color-primary:#01696f; --color-primary-hover:#0c4e54; --color-primary-highlight:#cedcd8; --color-warning:#964219;
+      --radius-sm:.375rem; --radius-md:.75rem; --radius-lg:1rem; --radius-xl:1.5rem; --radius-full:9999px;
+      --shadow-sm:0 1px 2px rgba(40,37,29,.06); --shadow-md:0 10px 30px rgba(40,37,29,.08); --shadow-lg:0 18px 48px rgba(40,37,29,.12);
+      --content:1200px; --font-display:'Zodiak', Georgia, serif; --font-body:'General Sans', Arial, sans-serif; --transition:180ms cubic-bezier(.16,1,.3,1)
+    }
+    [data-theme="dark"] {
+      --color-bg:#171614; --color-surface:#1c1b19; --color-surface-2:#201f1d; --color-surface-offset:#262421;
+      --color-text:#cdccca; --color-text-muted:#9d9b96; --color-text-inverse:#171614;
+      --color-primary:#4f98a3; --color-primary-hover:#227f8b; --color-primary-highlight:#313b3b; --color-warning:#c67e50;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.2); --shadow-md:0 10px 30px rgba(0,0,0,.3); --shadow-lg:0 18px 48px rgba(0,0,0,.4)
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            scroll-behavior: smooth;
-        }
+    *,:before,:after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+    body{min-height:100vh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)}
+    img,svg{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;border:none;background:none;color:inherit;cursor:pointer}
 
-        body {
-            color: var(--text-color);
-            background-color: var(--white);
-        }
+    .container{width:min(calc(100% - 2rem),var(--content));margin-inline:auto}
+    .section{padding:clamp(var(--space-10),7vw,var(--space-20)) 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border-radius:var(--radius-full);background:var(--color-primary-highlight);color:var(--color-primary);font-size:var(--text-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--color-bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) 0}
+    .brand{display:flex;align-items:center;gap:var(--space-3);font-weight:700}
+    .brand-mark{width:2.6rem;height:2.6rem;padding:.45rem;border-radius:.8rem;background:var(--color-surface);box-shadow:var(--shadow-sm)}
+    .brand-name{display:flex;flex-direction:column;line-height:1.1}
+    .brand-name small{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:500}
+    .nav-links{display:flex;gap:var(--space-4);font-size:var(--text-sm);color:var(--color-text-muted)}
+    .theme-toggle{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:var(--radius-full);background:var(--color-surface-2);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
 
-        /* Header / Navbar */
-        header {
-            background-color: var(--white);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+    .hero{padding:clamp(var(--space-12),9vw,var(--space-20)) 0 var(--space-16)}
+    .hero-grid,.contact-grid,.about-grid,.spec-grid{display:grid;gap:var(--space-6)}
+    .hero-card,.panel,.contact-card,.spec-card,.product-card{background:var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent);box-shadow:var(--shadow-md)}
+    .hero-card,.panel,.contact-card,.spec-card{border-radius:var(--radius-xl);padding:clamp(var(--space-6),4vw,var(--space-10))}
+    h1,h2,h3{font-family:var(--font-display);line-height:1.05}
+    h1{font-size:clamp(2.75rem,6vw,5.5rem);max-width:12ch;letter-spacing:-.03em;margin-top:var(--space-4)}
+    h2{font-size:var(--text-2xl);margin-bottom:var(--space-4)}
+    h3{font-size:var(--text-lg)}
+    .lead,.panel p,.contact-card p,.product-copy p,.spec-card p{color:var(--color-text-muted)}
+    .lead{max-width:60ch;margin-top:var(--space-4)}
+    .hero-photo{border-radius:calc(var(--radius-xl) + .25rem);overflow:hidden;min-height:100%;background:var(--color-surface-offset);box-shadow:var(--shadow-lg)}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.85rem 1.2rem;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:700;transition:all var(--transition)}
+    .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)}
+    .btn-primary:hover{background:var(--color-primary-hover)}
+    .btn-secondary{background:var(--color-surface-2);border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
+    .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-4);margin-top:var(--space-8)}
+    .stat{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
+    .stat strong{display:block;font-size:var(--text-xl);font-family:var(--font-display)}
+    .stat span{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .list{display:grid;gap:var(--space-3);margin-top:var(--space-4)}
+    .list li{list-style:none;display:flex;gap:var(--space-3);align-items:flex-start}
+    .dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--color-primary);margin-top:.45rem;flex:none}
 
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 15px 20px;
-        }
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-6)}
+    .product-card{border-radius:var(--radius-xl);overflow:hidden}
+    .product-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--color-surface-offset)}
+    .product-copy{padding:var(--space-5)}
+    .product-head{display:flex;justify-content:space-between;gap:var(--space-4);align-items:flex-start;margin-bottom:var(--space-4)}
+    .product-tag{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-3);border-radius:var(--radius-full);background:var(--color-surface-offset);font-size:var(--text-xs);font-weight:700;color:var(--color-warning)}
 
-        .logo h1 {
-            color: var(--primary-blue);
-            font-size: 24px;
-            font-weight: bold;
-        }
+    .spec-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .spec-card{padding:var(--space-5)}
+    .footer{padding:var(--space-8) 0 var(--space-10);color:var(--color-text-muted)}
+    .footer-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-4);padding-top:var(--space-6);border-top:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
 
-        .logo span {
-            color: var(--industrial-gray);
-            font-size: 13px;
-            display: block;
-            font-weight: normal;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--industrial-gray);
-            font-weight: 600;
-            font-size: 15px;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary-blue);
-        }
-
-        .btn-quote {
-            background-color: var(--secondary-blue);
-            color: var(--white);
-            padding: 10px 20px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-
-        .btn-quote:hover {
-            background-color: var(--primary-blue);
-        }
-
-        /* Hero Banner */
-        .hero {
-            background: linear-gradient(rgba(13, 71, 161, 0.8), rgba(55, 71, 79, 0.8)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
-            height: 450px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-            padding: 20px;
-        }
-
-        .hero h2 {
-            font-size: 38px;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 30px;
-            max-width: 650px;
-            line-height: 1.6;
-        }
-
-        /* Products Highlights */
-        .products-section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 20px;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 32px;
-            color: var(--industrial-gray);
-            margin-bottom: 40px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background-color: var(--secondary-blue);
-            margin: 10px auto 0;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .product-card {
-            background-color: var(--white);
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 25px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--secondary-blue);
-        }
-
-        .product-card h3 {
-            color: var(--primary-blue);
-            margin-bottom: 15px;
-        }
-
-        .product-card p {
-            font-size: 14px;
-            color: #666;
-            line-height: 1.5;
-            margin-bottom: 15px;
-        }
-
-        /* Footer & Contact Form */
-        footer {
-            background-color: var(--industrial-gray);
-            color: var(--white);
-            padding: 50px 20px;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 40px;
-        }
-
-        .footer-col {
-            flex: 1;
-            min-width: 280px;
-        }
-
-        .footer-col h4 {
-            margin-bottom: 20px;
-            font-size: 18px;
-            border-bottom: 2px solid var(--secondary-blue);
-            display: inline-block;
-            padding-bottom: 5px;
-        }
-
-        .footer-col p {
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 10px;
-        }
-
-        /* Contact Form inside Footer */
-        .form-input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-            border: none;
-            outline: none;
-            font-size: 14px;
-        }
-
-        .form-textarea {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-            border: none;
-            outline: none;
-            resize: vertical;
-            height: 100px;
-            font-family: sans-serif;
-            font-size: 14px;
-        }
-
-        .form-btn {
-            background-color: var(--secondary-blue);
-            color: var(--white);
-            padding: 12px;
-            width: 100%;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 15px;
-            transition: background 0.3s;
-        }
-
-        .form-btn:hover {
-            background-color: #1565c0;
-        }
-
-        .form-status {
-            margin-top: 10px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid #555;
-            padding-top: 20px;
-            margin-top: 40px;
-            text-align: center;
-            font-size: 13px;
-            color: #ccc;
-        }
-
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 15px;
-            }
-            nav ul {
-                gap: 15px;
-            }
-        }
-    </style>
+    @media (min-width:900px){
+      .hero-grid{grid-template-columns:1.2fr .9fr}
+      .about-grid{grid-template-columns:1.1fr .9fr}
+      .contact-grid{grid-template-columns:1.1fr .9fr}
+    }
+    @media (max-width:760px){
+      .nav-links{display:none}
+      h1{max-width:10ch}
+    }
+  </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Sri Balaji Technologies home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="48" height="48" rx="16" stroke="currentColor" stroke-width="4"/>
+            <path d="M20 32H44" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 20V44" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Sri Balaji Technologies<small>Quality is our Property</small></span>
+      </a>
 
-    <header>
-        <div class="nav-container">
-            <div class="logo">
-                <h1>SBT VALVES</h1>
-                <span>SRI BALAJI TECHNOLOGIES</span>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#products">Products</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-            <a href="#contact" class="btn-quote">Get a Quote</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#specs">Specifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <article class="hero-card">
+          <span class="eyebrow">ISO 9001:2015 Certified</span>
+          <h1>Premium brass forged ball valves and industrial components.</h1>
+          <p class="lead">Sri Balaji Technologies manufactures brass forged ball valves, CNC and VMC machined components, pump and valve spares, stems, NPT plugs, and other ferrous and non-ferrous products for export and domestic markets.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">View Products</a>
+            <a class="btn btn-secondary" href="#contact">Contact Us</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>2 Years</strong><span>Warranty</span></div>
+            <div class="stat"><strong>1/4" - 2"</strong><span>Valve size range</span></div>
+            <div class="stat"><strong>Make in India</strong><span>Coimbatore manufacturing</span></div>
+          </div>
+        </article>
+
+        <div class="hero-photo">
+          <img src="https://i.imgur.com/Xm0csAl.jpeg" alt="Industrial brass valve product presentation" width="900" height="1100" loading="lazy" />
         </div>
-    </header>
-
-    <section id="home" class="hero">
-        <h2>Precision Engineering & Brass Valves</h2>
-        <p>Reliable manufacturer, wholesaler, and trader of high-quality Brass Valves, PVC Ball Valves, and Industrial Pipe Fittings based in Coimbatore.</p>
-        <a href="#products" class="btn-quote" style="background-color: transparent; border: 2px solid white;">View Catalog</a>
+      </div>
     </section>
 
-    <section id="products" class="products-section">
-        <h2 class="section-title">Our Industrial Products</h2>
-        
-        <div class="product-grid">
-            <div class="product-card">
-                <h3>Ball Valves</h3>
-                <p>Industrial grade PVC and Brass Hand Lever Ball valves (sizes 1/4" and upwards) for high-pressure industrial flow.</p>
-                <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
-            </div>
-
-            <div class="product-card">
-                <h3>Non-Return Valves (NRV)</h3>
-                <p>Ensuring industrial system integrity by preventing unwanted reverse fluid flow in hydraulic pipelines.</p>
-                <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
-            </div>
-
-            <div class="product-card">
-                <h3>Brass Fittings & Cocks</h3>
-                <p>Corrosion-resistant Brass Ferrule Cocks, Angle Cocks, and CP Extension Nipples for heavy-duty plumbing.</p>
-                <a href="#contact" style="color: var(--secondary-blue); font-weight: bold; text-decoration: none;">Inquire Now →</a>
-            </div>
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="panel">
+          <span class="eyebrow">About Company</span>
+          <h2>Sri Balaji Technologies</h2>
+          <p>Sri Balaji Technologies is located at 160/2, Amman Nagar East, Sathy Main Road, Saravanampatti, Coimbatore - 641035, Tamil Nadu, India.</p>
+          <ul class="list">
+            <li><span class="dot"></span><span>Manufacturer of brass forged ball valves and machined components.</span></li>
+            <li><span class="dot"></span><span>Products supplied for domestic and export markets.</span></li>
+            <li><span class="dot"></span><span>Applications include water supply, flush valve systems, and chemical plant use.</span></li>
+          </ul>
         </div>
+
+        <div class="panel">
+          <span class="eyebrow">Highlights</span>
+          <ul class="list">
+            <li><span class="dot"></span><span>Full port 2-piece brass forged ball valve design.</span></li>
+            <li><span class="dot"></span><span>ISO standard BSPT and BSP thread options.</span></li>
+            <li><span class="dot"></span><span>Solid forged ball construction.</span></li>
+            <li><span class="dot"></span><span>PTFE teflon seat with brass spindle.</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <footer id="contact">
-        <div class="footer-content">
-            <div class="footer-col">
-                <h4>Sri Balaji Technologies</h4>
-                <p>Trusted industrial manufacturers of industrial valves and brass connectors since 2011.</p>
-                <p>📍 160/2, Amman Nagar West Road, Near Amman Kovil Bus Stop, Saravanampatti, Coimbatore, TN - 641035</p>
-                <p>📞 Phone: +91 99446 82730</p>
+    <section class="section" id="products">
+      <div class="container">
+        <span class="eyebrow">Our Products</span>
+        <h2>Catalogue Products</h2>
+
+        <div class="products-grid">
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/brass-ball-valve/800/600" alt="Brass ball valve" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>Brass Ball Valve</h3>
+                <span class="product-tag">1/4" to 2"</span>
+              </div>
+              <p>Forged brass ball valve with ISO standard BSPT and BSP thread options.</p>
             </div>
+          </article>
 
-            <div class="footer-col">
-                <h4>Send Us a Message</h4>
-                <form id="leadForm">
-                    <input type="text" name="name" class="form-input" placeholder="Your Name" required>
-                    <input type="email" name="email" class="form-input" placeholder="Your Email Address" required>
-                    <textarea name="message" class="form-textarea" placeholder="Describe your product requirements or valve dimensions..." required></textarea>
-                    <button type="submit" id="submitBtn" class="form-btn">Submit Quotation Request</button>
-                </form>
-                <p id="formStatus" class="form-status"></p>
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/nickel-brass-valve/800/600" alt="Nickel plated brass ball valve" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>Nickel Plated Brass Ball Valve</h3>
+                <span class="product-tag">1/4" to 2"</span>
+              </div>
+              <p>Nickel plated brass valve model available across standard valve sizes.</p>
             </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/ss-handle-valve/800/600" alt="SS handle brass ball valve" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>SS Handle Brass Ball Valve</h3>
+                <span class="product-tag">1/4" to 1 1/4"</span>
+              </div>
+              <p>Brass ball valve with stainless steel handle and BSPT/BSP thread support.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/nrv-check-valve/800/600" alt="Brass NRV check valve" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>Brass NRV / Check Valve</h3>
+                <span class="product-tag">1/2" to 2"</span>
+              </div>
+              <p>Non-return check valve suitable for standard industrial and plumbing use.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/brass-bib-cock/800/600" alt="Brass bib cock" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>Brass Bib Cock</h3>
+                <span class="product-tag">15 mm</span>
+              </div>
+              <p>Brass bib cock listed with 15 mm or 1/2 inch size reference.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/flow-control-valve/800/600" alt="Flow control valve" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>Flow Control Valve</h3>
+                <span class="product-tag">Brass / SS304 / SS316</span>
+              </div>
+              <p>Flow control valve available in 1/2 inch, 3/4 inch, and 1 inch sizes.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/ferrule-cock/800/600" alt="Brass ferrule cock" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>Brass Ferrule Cock</h3>
+                <span class="product-tag">15 mm / 20 mm</span>
+              </div>
+              <p>Brass ferrule cock with BSPT and BSP thread options.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/cp-angle-cock/800/600" alt="Brass CP angle cock" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>Brass CP Angle Cock</h3>
+                <span class="product-tag">15 mm</span>
+              </div>
+              <p>Compact brass CP angle cock for valve and water-line applications.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="https://picsum.photos/seed/extension-nipple/800/600" alt="Brass extension nipple" width="800" height="600" loading="lazy" />
+            <div class="product-copy">
+              <div class="product-head">
+                <h3>Extension Nipple</h3>
+                <span class="product-tag">1" to 6"</span>
+              </div>
+              <p>Brass extension nipple available in multiple listed lengths.</p>
+            </div>
+          </article>
         </div>
-        <div class="footer-bottom">
-            &copy; 2026 Sri Balaji Technologies (SBT Valves). All Rights Reserved.
+      </div>
+    </section>
+
+    <section class="section" id="specs">
+      <div class="container">
+        <span class="eyebrow">Technical Specifications</span>
+        <h2>Design and material details</h2>
+        <div class="spec-grid">
+          <article class="spec-card">
+            <h3>Design Standard</h3>
+            <p>Full port 2-piece design with solid forged ball construction.</p>
+          </article>
+          <article class="spec-card">
+            <h3>Testing</h3>
+            <p>Catalogue mentions PN 40 testing and ASTM grade based design reference.</p>
+          </article>
+          <article class="spec-card">
+            <h3>Material Used</h3>
+            <p>Body and ball in brass forged material, spindle in brass, and seat in PTFE teflon.</p>
+          </article>
+          <article class="spec-card">
+            <h3>Thread Type</h3>
+            <p>ISO standard BSPT and BSP threads are listed across products.</p>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-        // PASTE YOUR GOOGLE DEPLOYMENT URL HERE BETWEEN THE QUOTATION MARKS
-        const scriptURL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'; 
-        
-        const form = document.getElementById('leadForm');
-        const statusText = document.getElementById('formStatus');
-        const submitBtn = document.getElementById('submitBtn');
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <span class="eyebrow">Contact Details</span>
+          <h2>Get in touch with Sri Balaji Technologies</h2>
+          <ul class="list">
+            <li><span class="dot"></span><span>#160/2, Amman Nagar East, Sathy Main Road, Saravanampatti, Coimbatore - 641035, Tamil Nadu, India.</span></li>
+            <li><span class="dot"></span><span>Office: 0422-4982730</span></li>
+            <li><span class="dot"></span><span>Mobile: +91 99446 82730, +91 96554 32730</span></li>
+            <li><span class="dot"></span><span>Email: sbtvalves.cbe@gmail.com, sribalaji.technologies@yahoo.com, vijaydrsi@yahoo.com</span></li>
+            <li><span class="dot"></span><span>Website: <a href="https://www.sbtvalves.net" target="_blank" rel="noopener noreferrer"><www class="sbtvalves net"></www></a></span></li>
+          </ul>
+        </div>
 
-        form.addEventListener('submit', e => {
-            e.preventDefault();
-            
-            if(scriptURL === "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE") {
-                alert("Please add your Google Apps Script Web App URL to the code before testing the form!");
-                return;
-            }
+        <div class="contact-card">
+          <span class="eyebrow">Certification</span>
+          <h3 style="margin-top:1rem">Quality Management System</h3>
+          <p>The catalogue states that the company implemented a Quality Management System in accordance with ISO 9001:2015 for the manufacture and supply of ferrous and non-ferrous valve machined components.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Processing...";
-            statusText.innerText = "";
-            statusText.style.color = "#white";
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <p>Sri Balaji Technologies</p>
+      <p>Premium Brass Forged Ball Valve</p>
+    </div>
+  </footer>
 
-            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-                .then(response => {
-                    statusText.innerText = "✅ Form submitted successfully! We'll reply soon.";
-                    statusText.style.color = "#4caf50";
-                    form.reset();
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "Submit Quotation Request";
-                })
-                .catch(error => {
-                    statusText.innerText = "❌ Something went wrong. Check the console or URL.";
-                    statusText.style.color = "#f44336";
-                    console.error('Error!', error.message);
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "Submit Quotation Request";
-                });
-        });
-    </script>
+  <script>
+    (function(){
+      const toggle=document.querySelector('[data-theme-toggle]');
+      const root=document.documentElement;
+      let theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      root.setAttribute('data-theme',theme);
+
+      const render=()=>{
+        toggle.innerHTML=theme==='dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      };
+
+      render();
+      toggle.addEventListener('click',()=>{
+        theme=theme==='dark'?'light':'dark';
+        root.setAttribute('data-theme',theme);
+        render();
+      });
+    })();
+  </script>
 </body>
 </html>
